@@ -17,6 +17,10 @@ function editFrom(input) {
       typeof input.latest_version !== "string" || !/^\d{1,4}(?:\.\d{1,4}){1,3}$/.test(input.latest_version) ||
       typeof input.maintenance !== "boolean") return null;
   const edit = { latest_version: input.latest_version, maintenance: input.maintenance };
+  if ("admob_mode" in input) {
+    if (!["test", "live"].includes(input.admob_mode)) return null;
+    edit.admob_mode = input.admob_mode;
+  }
   for (const key of ["min_supported_android_build","min_supported_ios_build"]) {
     if (!Number.isSafeInteger(input[key]) || input[key] < 1 || input[key] > 2147483647) return null;
     edit[key] = input[key];
@@ -67,7 +71,7 @@ export default {
       if (text.length > 8192) return reply(null,413);
       let edit;
       try { edit = editFrom(JSON.parse(text)); } catch { edit = null; }
-      if (!edit) return reply({ error: "버전, 최소 빌드, 점검 문구를 확인해 주세요." },400);
+      if (!edit) return reply({ error: "광고 모드, 버전, 최소 빌드, 점검 문구를 확인해 주세요." },400);
       const manifest = {...JSON.parse(row.manifest),...edit,updated_at:new Date().toISOString()};
       const result = await env.DB.prepare("UPDATE release SET manifest=?, revision=revision+1 WHERE id=1 AND revision=?")
         .bind(JSON.stringify(manifest),row.revision).run();

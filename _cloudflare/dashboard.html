@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>ZooPuzzle 버전 관리 · zoopuzzle.nyanko.world</title>
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>ZooPuzzle 운영 관리 · zoopuzzle.nyanko.world</title>
   <style>
     :root {
       --bg-top: #cdeee2;
@@ -138,7 +138,7 @@
       font-weight: 800;
       color: var(--soft);
     }
-    input[type="text"], input[type="number"], input[type="password"] {
+    select, input[type="text"], input[type="number"], input[type="password"] {
       width: 100%;
       border: 2px solid var(--border);
       background: #fff;
@@ -292,7 +292,7 @@
         <button class="btn-mini" type="button" id="logoutBtn">로그아웃</button>
         <span id="liveBadge" class="status-badge">불러오는 중...</span>
       </div>
-      <h1>주퍼즐 버전 관리</h1>
+      <h1>주퍼즐 운영 관리</h1>
       <p class="sub">저장하면 앱이 다음 버전 확인부터 새 설정을 사용합니다.</p>
 
       <div class="live-grid">
@@ -317,10 +317,18 @@
 
     <section class="card">
       <div class="section-title">
-        <span>버전 &amp; 점검 설정</span>
+        <span>광고 · 버전 · 점검 설정</span>
         <button class="btn-mini" type="button" id="reloadBtn">새로고침</button>
       </div>
 
+      <div class="field">
+        <label for="admobMode">AdMob 광고 모드</label>
+        <select id="admobMode" aria-describedby="admobHelp" disabled>
+          <option value="test">테스트 광고</option>
+          <option value="live">실제 광고</option>
+        </select>
+        <small id="admobHelp" class="sub">Android·iOS 출시 빌드의 보상 광고와 전면 광고에 적용됩니다. 앱을 다시 열면 새 설정을 읽습니다.</small>
+      </div>
       <div class="field">
         <label for="latestVersion">표시 버전 (latest_version)</label>
         <input id="latestVersion" type="text" value="1.41.05" placeholder="예: 1.41.05" />
@@ -390,7 +398,7 @@
       $('toast').style.display = 'block';
     }
     function draft() {
-      const next = {...published, latest_version: $('latestVersion').value.trim(), maintenance: $('maintToggle').checked,
+      const next = {...published, latest_version: $('latestVersion').value.trim(), maintenance: $('maintToggle').checked, admob_mode: $('admobMode').value,
         min_supported_android_build: $('androidBuild').valueAsNumber, min_supported_ios_build: $('iosBuild').valueAsNumber};
       for (const [lang,id] of Object.entries(langs)) next['maintenance_message_'+lang] = $(id).value.trim();
       return next;
@@ -398,7 +406,7 @@
     function valid(p) {
       return p && /^\d{1,4}(?:\.\d{1,4}){1,3}$/.test(p.latest_version) &&
         [p.min_supported_android_build,p.min_supported_ios_build].every(n=>Number.isInteger(n)&&n>0&&n<=2147483647) &&
-        typeof p.maintenance === 'boolean' && Object.keys(langs).every(l=>typeof p['maintenance_message_'+l]==='string' && p['maintenance_message_'+l].trim().length>0 && p['maintenance_message_'+l].length<=500);
+        ['test','live'].includes(p.admob_mode) && typeof p.maintenance === 'boolean' && Object.keys(langs).every(l=>typeof p['maintenance_message_'+l]==='string' && p['maintenance_message_'+l].trim().length>0 && p['maintenance_message_'+l].length<=500);
     }
     function readRevision(headers) {
       const n = headers.get('X-ZooPuzzle-Revision');
@@ -411,6 +419,8 @@
       $('statVersion').textContent = $('latestVersion').value = row.latest_version;
       $('statAndroid').textContent = $('androidBuild').value = row.min_supported_android_build;
       $('statIos').textContent = $('iosBuild').value = row.min_supported_ios_build;
+      $('admobMode').value = row.admob_mode;
+      $('admobMode').disabled = false;
       $('maintToggle').checked = row.maintenance;
       $('liveBadge').classList.toggle('maint',row.maintenance);
       $('liveBadge').textContent = row.maintenance ? '점검 중' : '서비스 중';
@@ -462,7 +472,7 @@
     $('reloadBtn').addEventListener('click',load);
     $('downloadJsonBtn').addEventListener('click',()=>{const text=jsonText();if(!text)return;const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='version.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
     $('copyJsonBtn').addEventListener('click',async()=>{const text=jsonText();if(text)try{await navigator.clipboard.writeText(text);notice('JSON을 복사했습니다.');}catch{notice('미리보기에서 JSON을 복사해 주세요.',true);}});
-    for(const id of ['latestVersion','androidBuild','iosBuild','maintToggle',...Object.values(langs)]) $(id).addEventListener('input',()=>{if(published)$('jsonPreview').textContent=JSON.stringify(draft(),null,2);});
+    for(const id of ['admobMode','latestVersion','androidBuild','iosBuild','maintToggle',...Object.values(langs)]) $(id).addEventListener('input',()=>{if(published)$('jsonPreview').textContent=JSON.stringify(draft(),null,2);});
     load();
   </script>
 </body></html>

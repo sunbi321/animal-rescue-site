@@ -3,6 +3,7 @@
   "latest_version": "1.41.05",
   "min_supported_android_build": 54,
   "min_supported_ios_build": 240,
+  "admob_mode": "live",
   "maintenance": false,
   "maintenance_message_ko": "더 쾌적한 플레이를 위해 잠시 점검 중이에요. 잠시 후 다시 접속해 주세요!",
   "maintenance_message_en": "Server maintenance in progress. Please check back shortly!",
