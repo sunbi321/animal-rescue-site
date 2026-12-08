@@ -36,6 +36,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== "/version.json") return reply({ error: "Not found" },404);
     if (request.method === "OPTIONS") return reply(null,204,{"Access-Control-Allow-Methods":"GET, HEAD, OPTIONS"});
+    if (request.method === "HEAD" && url.searchParams.get("ping") === "1") {
+      return reply(null,200,{"X-ZooPuzzle-Connection":"online"});
+    }
     const write = request.method === "PUT";
     if (!write && !["GET","HEAD"].includes(request.method)) return reply(null,405,{Allow:"GET, HEAD, OPTIONS, PUT"});
     if (write && !await authorized(request,env.ADMIN_KEY)) return reply({error:"운영 키를 확인해 주세요."},401);
