@@ -264,6 +264,24 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    body {background:#f9f5e9}
+    .wrap,.card,.field,.stat,pre {min-width:0}
+    .card {border:1px solid #d5cfbb;border-radius:15px;box-shadow:0 2px 8px #302c1910}
+    .sub,#sourceInfo,#updatedInfo,.section-title {overflow-wrap:anywhere}
+    pre {overflow:auto;max-width:100%}
+    .live-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .btn-primary,.domain-pill,.switch input:checked + .slider {background:#315b42}
+    .btn-primary {box-shadow:none}
+    .btn-primary:hover {background:#244631}
+    button:disabled {opacity:.55;cursor:default}
+    @media(max-width:440px) {
+      body {padding:16px 12px 30px}
+      .card {padding:16px}
+      .row2,.actions {grid-template-columns:minmax(0,1fr)}
+      .stat {padding:8px 3px}
+      .section-title {gap:8px;flex-wrap:wrap}
+      .live-grid {gap:5px}
+    }
   </style>
 </head>
 <body>
@@ -324,7 +342,7 @@
           <small>켜면 앱 접속 시 점검 안내 팝업이 표시됩니다</small>
         </div>
         <label class="switch">
-          <input id="maintToggle" type="checkbox" />
+          <input id="maintToggle" aria-label="점검 모드" type="checkbox" />
           <span class="slider"></span>
         </label>
       </div>
@@ -393,6 +411,7 @@
       $('statAndroid').textContent = $('androidBuild').value = row.min_supported_android_build;
       $('statIos').textContent = $('iosBuild').value = row.min_supported_ios_build;
       $('maintToggle').checked = row.maintenance;
+      $('liveBadge').classList.toggle('maint',row.maintenance);
       $('liveBadge').textContent = row.maintenance ? '점검 중' : '서비스 중';
       for (const [l,id] of Object.entries(langs)) $(id).value = row['maintenance_message_'+l];
       $('sourceInfo').textContent = '조회한 주소 ' + endpoint.host + endpoint.pathname;
