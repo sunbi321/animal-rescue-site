@@ -2,7 +2,7 @@
 
 ## Pages
 
-- `/`: ZooPuzzle introduction and store links.
+- `/`: ZooPuzzle introduction and release status.
 - `/animal-rescue.html`: Animal Rescue overview, original App Store / Google Play listings, and trailer.
 - `/privacy.html`, `/delete-account.html`: existing Animal Rescue store-linked support URLs, with the established English policy wording.
 - `/popora/`: POPORA overview. **Coming soon**; internal builds are not a public release.
