@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>ZooPuzzle 버전 관리 · zoopuzzle.nyanko.world</title>
+  <style>
+    :root {
+      --bg-top: #cdeee2;
+      --bg-bot: #f7f2e5;
+      --card: #fcfaf4;
+      --ivory: #f3ede0;
+      --border: #e3dac8;
+      --ink: #3b302a;
+      --soft: #75675d;
+      --coral: #e4735a;
+      --coral-d: #c95a42;
+      --mint: #e2f1e7;
+      --mint-d: #32724e;
+      --amber-bg: #fff1dc;
+      --amber-fg: #9c5a18;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, #e7f6ee 45%, var(--bg-bot) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(42, 62, 48, 0.11);
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--mint-d);
+    }
+    .status-badge.maint {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+    h1 {
+      margin: 14px 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0;
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat .k {
+      font-size: 11px;
+      color: var(--soft);
+      font-weight: 700;
+    }
+    .stat .v {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--soft);
+    }
+    input[type="text"], input[type="number"], input[type="password"] {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus {
+      border-color: var(--coral);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .toggle-row strong { font-size: 14px; }
+    .toggle-row small { display: block; font-size: 12px; color: var(--soft); margin-top: 2px; }
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cfc6b6;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+    }
+    .switch input:checked + .slider { background: var(--coral); }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s, background 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(228, 115, 90, 0.26);
+    }
+    .btn-primary:hover { background: var(--coral-d); }
+    .btn-secondary {
+      background: var(--ivory);
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover { background: #ebe3d3; }
+    .btn-mini {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 12px;
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    pre {
+      margin: 0;
+      background: #2f2a26;
+      color: #f4efe6;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--mint);
+      color: var(--mint-d);
+    }
+    .toast.err {
+      background: #fde8e4;
+      color: #a43b2a;
+    }
+    .meta-line {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top-bar">
+        <span class="domain-pill">zoopuzzle.nyanko.world</span>
+        <span id="liveBadge" class="status-badge">불러오는 중...</span>
+      </div>
+      <h1>주퍼즐 버전 관리</h1>
+      <p class="sub">저장하면 앱이 다음 버전 확인부터 새 설정을 사용합니다.</p>
+
+      <div class="live-grid">
+        <div class="stat">
+          <div class="k">현재 버전</div>
+          <div class="v" id="statVersion">—</div>
+        </div>
+        <div class="stat">
+          <div class="k">Android 최소 빌드</div>
+          <div class="v" id="statAndroid">-</div>
+        </div>
+        <div class="stat">
+          <div class="k">iOS 최소 빌드</div>
+          <div class="v" id="statIos">-</div>
+        </div>
+      </div>
+      <div class="meta-line">
+        <span id="sourceInfo">소스: 확인 중...</span>
+        <span id="updatedInfo"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>버전 &amp; 점검 설정</span>
+        <button class="btn-mini" type="button" id="reloadBtn">새로고침</button>
+      </div>
+
+      <div class="field">
+        <label for="latestVersion">표시 버전 (latest_version)</label>
+        <input id="latestVersion" type="text" value="1.41.05" placeholder="예: 1.41.05" />
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="androidBuild">Android 최소 빌드</label>
+          <input id="androidBuild" type="number" min="1" max="2147483647" step="1" value="54" />
+        </div>
+        <div class="field">
+          <label for="iosBuild">iOS 최소 빌드</label>
+          <input id="iosBuild" type="number" min="1" max="2147483647" step="1" value="240" />
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <strong>점검 모드</strong>
+          <small>켜면 앱 접속 시 점검 안내 팝업이 표시됩니다</small>
+        </div>
+        <label class="switch">
+          <input id="maintToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="msgKo">점검 안내 문구 (한국어)</label>
+        <input id="msgKo" type="text" value="더 쾌적한 플레이를 위해 잠시 점검 중이에요. 잠시 후 다시 접속해 주세요!" />
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="msgEn">점검 안내 (English)</label>
+          <input id="msgEn" type="text" value="Server maintenance in progress. Please check back shortly!" />
+        </div>
+        <div class="field">
+          <label for="msgJa">점검 안내 (日本語)</label>
+          <input id="msgJa" type="text" value="現在メンテナンス中です。しばらくしてからもう一度お試しください。" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="serviceKey">운영 키</label>
+        <input id="adminKey" autocomplete="off" type="password" placeholder="Cloudflare에 변경 사항을 저장할 때 입력" />
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button" id="publishBtn" disabled>Cloudflare에 반영</button>
+        <button class="btn-secondary" type="button" id="downloadJsonBtn" disabled>version.json 다운로드</button>
+      </div>
+      <div id="toast" role="status" aria-live="polite" class="toast"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>zoopuzzle.nyanko.world/version.json 미리보기</span>
+        <button class="btn-mini" type="button" id="copyJsonBtn" disabled>JSON 복사</button>
+      </div>
+      <pre id="jsonPreview"></pre>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const langs = {ko: 'msgKo', en: 'msgEn', ja: 'msgJa'};
+    let published = null, revision = null;
+    const endpoint = new URL('./version.json', location.href);
+    function notice(text, error = false) {
+      $('toast').textContent = text;
+      $('toast').className = error ? 'toast err' : 'toast';
+      $('toast').style.display = 'block';
+    }
+    function draft() {
+      const next = {...published, latest_version: $('latestVersion').value.trim(), maintenance: $('maintToggle').checked,
+        min_supported_android_build: $('androidBuild').valueAsNumber, min_supported_ios_build: $('iosBuild').valueAsNumber};
+      for (const [lang,id] of Object.entries(langs)) next['maintenance_message_'+lang] = $(id).value.trim();
+      return next;
+    }
+    function valid(p) {
+      return p && /^\d{1,4}(?:\.\d{1,4}){1,3}$/.test(p.latest_version) &&
+        [p.min_supported_android_build,p.min_supported_ios_build].every(n=>Number.isInteger(n)&&n>0&&n<=2147483647) &&
+        typeof p.maintenance === 'boolean' && Object.keys(langs).every(l=>typeof p['maintenance_message_'+l]==='string' && p['maintenance_message_'+l].trim().length>0 && p['maintenance_message_'+l].length<=500);
+    }
+    function show(row, tag) {
+      if (!valid(row) || row.app_name !== 'ZooPuzzle') throw Error('버전 JSON 형식을 확인해 주세요.');
+      published = row; revision = tag;
+      $('statVersion').textContent = $('latestVersion').value = row.latest_version;
+      $('statAndroid').textContent = $('androidBuild').value = row.min_supported_android_build;
+      $('statIos').textContent = $('iosBuild').value = row.min_supported_ios_build;
+      $('maintToggle').checked = row.maintenance;
+      $('liveBadge').textContent = row.maintenance ? '점검 중' : '서비스 중';
+      for (const [l,id] of Object.entries(langs)) $(id).value = row['maintenance_message_'+l];
+      $('sourceInfo').textContent = '조회한 주소 ' + endpoint.host + endpoint.pathname;
+      $('updatedInfo').textContent = '마지막 변경 ' + new Date(row.updated_at).toLocaleString('ko-KR');
+      $('jsonPreview').textContent = JSON.stringify(row,null,2);
+      $('publishBtn').disabled = !/^"zv-\d+"$/.test(tag || '');
+      $('downloadJsonBtn').disabled = $('copyJsonBtn').disabled = false;
+    }
+    async function load() {
+      $('publishBtn').disabled = true;
+      try {
+        const r = await fetch(endpoint,{cache:'no-store'});
+        if (!r.ok) throw Error('버전을 불러오지 못했습니다 ('+r.status+').');
+        show(await r.json(), r.headers.get('ETag'));
+      } catch(e) { notice(e.message, true); $('sourceInfo').textContent = '조회 실패 · 다시 시도해 주세요.'; }
+    }
+    async function publish() {
+      const data = draft(), key = $('adminKey').value.trim();
+      if (!valid(data)) return notice('버전, 양수인 최소 빌드, 세 언어의 점검 문구를 확인해 주세요.', true);
+      if (!key) return notice('운영 키를 입력해 주세요.',true);
+      $('publishBtn').disabled = true;
+      try {
+        const r = await fetch(endpoint, {method:'PUT', cache:'no-store', credentials:'omit', redirect:'error',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,'If-Match':revision},body:JSON.stringify(data)});
+        if (!r.ok) {
+          if(r.status===412) revision=null;
+          const info=await r.json().catch(()=>({})); throw Error(info.error || '저장 실패 ('+r.status+')');
+        }
+        show(await r.json(),r.headers.get('ETag')); $('adminKey').value=''; notice('공개 버전 설정을 저장했습니다.');
+      } catch(e) { notice(e.message,true); }
+      finally { $('publishBtn').disabled = !revision; }
+    }
+    function jsonText() {
+      const p=draft();
+      if (!valid(p)) { notice('입력값을 확인해 주세요.',true); return null; }
+      return JSON.stringify({...p,updated_at:new Date().toISOString()},null,2)+'\n';
+    }
+    $('publishBtn').addEventListener('click',publish);
+    $('reloadBtn').addEventListener('click',load);
+    $('downloadJsonBtn').addEventListener('click',()=>{const text=jsonText();if(!text)return;const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='version.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    $('copyJsonBtn').addEventListener('click',async()=>{const text=jsonText();if(text)try{await navigator.clipboard.writeText(text);notice('JSON을 복사했습니다.');}catch{notice('미리보기에서 JSON을 복사해 주세요.',true);}});
+    for(const id of ['latestVersion','androidBuild','iosBuild','maintToggle',...Object.values(langs)]) $(id).addEventListener('input',()=>{if(published)$('jsonPreview').textContent=JSON.stringify(draft(),null,2);});
+    load();
+  </script>
+</body></html>

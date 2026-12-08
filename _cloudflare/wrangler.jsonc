@@ -1,0 +1,20 @@
+{
+  "name": "zoopuzzle-version",
+  "main": "version.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zoopuzzle-version",
+      "database_id": "01e68ddf-8e8a-4866-974f-d5338e1d0071"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "zoopuzzle.nyanko.world/version.json*",
+      "zone_id": "b5af49d30d4be0caf5439a07fd62f4ff"
+    }
+  ]
+}
