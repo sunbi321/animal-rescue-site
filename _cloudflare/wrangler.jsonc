@@ -15,6 +15,30 @@
     {
       "pattern": "zoopuzzle.nyanko.world/version.json*",
       "zone_id": "b5af49d30d4be0caf5439a07fd62f4ff"
+    },
+    {
+      "pattern": "zoopuzzle.nyanko.world/admin*",
+      "zone_id": "b5af49d30d4be0caf5439a07fd62f4ff"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "OTP_MAIL",
+      "allowed_sender_addresses": [
+        "zoopuzzle-login@mashoyo.com"
+      ]
+    }
+  ],
+  "vars": {
+    "OTP_FROM": "zoopuzzle-login@mashoyo.com"
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.html"
+      ],
+      "fallthrough": true
     }
   ]
 }

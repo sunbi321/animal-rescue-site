@@ -1,3 +1,7 @@
+import signIn from "../admin.html";
+import dashboard from "./dashboard.html";
+import { adminPage, authenticated, logout, response, sendCode, verifyCode } from "./auth.mjs";
+
 const publicHeaders = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -25,29 +29,39 @@ function editFrom(input) {
   return edit;
 }
 function etag(revision) { return '"zv-' + revision + '"'; }
-async function authorized(request, secret) {
-  const bearer = request.headers.get("Authorization") || "";
-  if (!secret || !bearer.startsWith("Bearer ") || bearer.length > 160) return false;
-  const hash = (s) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return crypto.subtle.timingSafeEqual(await hash(bearer.slice(7)), await hash(secret));
-}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/version.json") return reply({ error: "Not found" },404);
-    if (request.method === "OPTIONS") return reply(null,204,{"Access-Control-Allow-Methods":"GET, HEAD, OPTIONS"});
-    if (request.method === "HEAD" && url.searchParams.get("ping") === "1") {
-      return reply(null,200,{"X-ZooPuzzle-Connection":"online"});
-    }
-    const write = request.method === "PUT";
-    if (!write && !["GET","HEAD"].includes(request.method)) return reply(null,405,{Allow:"GET, HEAD, OPTIONS, PUT"});
-    if (write && !await authorized(request,env.ADMIN_KEY)) return reply({error:"운영 키를 확인해 주세요."},401);
-    if (write && request.headers.has("Origin") && request.headers.get("Origin") !== url.origin) return reply(null,403);
+    const path = url.pathname;
+    const method = request.method;
+    const read = method === "GET" || method === "HEAD";
+    let write = false;
     try {
+      if (path === "/version.json") {
+        if (method === "OPTIONS") return reply(null,204,{"Access-Control-Allow-Methods":"GET, HEAD, OPTIONS"});
+        if (!read) return reply(null,405,{Allow:"GET, HEAD, OPTIONS"});
+        if (method === "HEAD" && url.searchParams.get("ping") === "1") return reply(null,200,{"X-ZooPuzzle-Connection":"online"});
+      } else if (path === "/admin" || path === "/admin/" || path === "/admin.html" || path.startsWith("/admin/api/")) {
+        const now = Math.floor(Date.now()/1000);
+        if (!read && (request.headers.get("Origin") !== url.origin || request.headers.get("Content-Type")?.split(";")[0] !== "application/json")) {
+          return response({message:"요청 출처를 확인할 수 없습니다."},403);
+        }
+        if (method === "POST" && path === "/admin/api/send") return await sendCode(request,env,now);
+        if (method === "POST" && path === "/admin/api/verify") return await verifyCode(request,env,now);
+        if (method === "POST" && path === "/admin/api/logout") return await logout(request,env,now);
+        if (read && (path === "/admin" || path === "/admin/")) return Response.redirect(new URL("/admin.html",url),302);
+        const session = await authenticated(request,env,now);
+        if (read && path === "/admin.html") return adminPage(request,session ? dashboard : signIn,!!session);
+        if (!session) return response({error:"이메일 인증이 필요합니다."},401);
+        write = method === "PUT" && path === "/admin/api/version";
+        if (!write) return response({error:"지원하지 않는 요청입니다."},404);
+      } else {
+        return reply(null,404);
+      }
       const row = await env.DB.prepare("SELECT manifest, revision FROM release WHERE id=1").first();
       if (!row) return reply({error:"버전 설정을 불러올 수 없습니다."},503);
       if (!write) return new Response(request.method === "HEAD" ? null : row.manifest, {headers:{...publicHeaders, ETag:etag(row.revision), "X-ZooPuzzle-Revision":String(row.revision)}});
-      if (request.headers.get("If-Match") !== etag(row.revision)) return reply({error:"다른 변경이 있습니다. 새로고침 후 다시 저장해 주세요."},412);
+      if (request.headers.get("If-Match") !== etag(row.revision)) return response({error:"다른 변경이 있습니다. 새로고침 후 다시 저장해 주세요."},412);
       if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(null,415);
       const text = await request.text();
       if (text.length > 8192) return reply(null,413);

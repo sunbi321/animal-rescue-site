@@ -25,11 +25,9 @@ try {
   check(await page.locator('#play-title').isVisible(),'Game introduction');
   await page.goto(base+'/admin.html');
   const manifest=await (await page.request.get(base+'/version.json')).json();
-  await page.waitForFunction(()=>document.getElementById('statAndroid').textContent!=='—');
-  check(await page.locator('#latestVersion').inputValue()===manifest.latest_version,'Live version');
-  check(Number(await page.locator('#androidBuild').inputValue())===manifest.min_supported_android_build,'Android build');
-  check(Number(await page.locator('#iosBuild').inputValue())===manifest.min_supported_ios_build,'iOS build');
-  if(base.startsWith('https://zoopuzzle.nyanko.world')) check(await page.locator('#publishBtn').isEnabled(),'Cloudflare publish action is available');
+  check(await page.getByLabel('이메일',{exact:true}).isVisible(),'Operator email sign-in is visible');
+  check(await page.locator('#publishBtn').count()===0,'Anonymous visitors receive only the sign-in page');
+  check(manifest.app_name==='ZooPuzzle' && Number.isInteger(manifest.min_supported_android_build) && Number.isInteger(manifest.min_supported_ios_build),'The game manifest remains public');
   await context.close();
  }
  const page=await browser.newPage();
