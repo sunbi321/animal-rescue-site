@@ -363,7 +363,7 @@
       </div>
 
       <div class="field">
-        <label for="serviceKey">운영 키</label>
+        <label for="adminKey">운영 키</label>
         <input id="adminKey" autocomplete="off" type="password" placeholder="Cloudflare에 변경 사항을 저장할 때 입력" />
       </div>
 
@@ -404,6 +404,11 @@
         [p.min_supported_android_build,p.min_supported_ios_build].every(n=>Number.isInteger(n)&&n>0&&n<=2147483647) &&
         typeof p.maintenance === 'boolean' && Object.keys(langs).every(l=>typeof p['maintenance_message_'+l]==='string' && p['maintenance_message_'+l].trim().length>0 && p['maintenance_message_'+l].length<=500);
     }
+    function readRevision(headers) {
+      const n = headers.get('X-ZooPuzzle-Revision');
+      if (/^[1-9]\d*$/.test(n || '')) return '"zv-'+n+'"';
+      return (headers.get('ETag') || '').match(/^(?:W\/)?("zv-\d+")$/)?.[1] || null;
+    }
     function show(row, tag) {
       if (!valid(row) || row.app_name !== 'ZooPuzzle') throw Error('버전 JSON 형식을 확인해 주세요.');
       published = row; revision = tag;
@@ -425,7 +430,7 @@
       try {
         const r = await fetch(endpoint,{cache:'no-store'});
         if (!r.ok) throw Error('버전을 불러오지 못했습니다 ('+r.status+').');
-        show(await r.json(), r.headers.get('ETag'));
+        show(await r.json(), readRevision(r.headers));
       } catch(e) { notice(e.message, true); $('sourceInfo').textContent = '조회 실패 · 다시 시도해 주세요.'; }
     }
     async function publish() {
@@ -440,7 +445,7 @@
           if(r.status===412) revision=null;
           const info=await r.json().catch(()=>({})); throw Error(info.error || '저장 실패 ('+r.status+')');
         }
-        show(await r.json(),r.headers.get('ETag')); $('adminKey').value=''; notice('공개 버전 설정을 저장했습니다.');
+        show(await r.json(),readRevision(r.headers)); $('adminKey').value=''; notice('공개 버전 설정을 저장했습니다.');
       } catch(e) { notice(e.message,true); }
       finally { $('publishBtn').disabled = !revision; }
     }

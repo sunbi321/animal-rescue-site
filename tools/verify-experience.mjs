@@ -29,6 +29,7 @@ try {
   check(await page.locator('#latestVersion').inputValue()===manifest.latest_version,'Live version');
   check(Number(await page.locator('#androidBuild').inputValue())===manifest.min_supported_android_build,'Android build');
   check(Number(await page.locator('#iosBuild').inputValue())===manifest.min_supported_ios_build,'iOS build');
+  if(base.startsWith('https://zoopuzzle.nyanko.world')) check(await page.locator('#publishBtn').isEnabled(),'Cloudflare publish action is available');
   await context.close();
  }
  const page=await browser.newPage();

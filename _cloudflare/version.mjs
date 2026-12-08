@@ -2,7 +2,7 @@ const publicHeaders = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store, no-cache, must-revalidate",
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Expose-Headers": "ETag",
+  "Access-Control-Expose-Headers": "ETag, X-ZooPuzzle-Revision",
   "X-Content-Type-Options": "nosniff"
 };
 function reply(body, status = 200, headers = {}) {
@@ -46,7 +46,7 @@ export default {
     try {
       const row = await env.DB.prepare("SELECT manifest, revision FROM release WHERE id=1").first();
       if (!row) return reply({error:"버전 설정을 불러올 수 없습니다."},503);
-      if (!write) return new Response(request.method === "HEAD" ? null : row.manifest, {headers:{...publicHeaders, ETag:etag(row.revision)}});
+      if (!write) return new Response(request.method === "HEAD" ? null : row.manifest, {headers:{...publicHeaders, ETag:etag(row.revision), "X-ZooPuzzle-Revision":String(row.revision)}});
       if (request.headers.get("If-Match") !== etag(row.revision)) return reply({error:"다른 변경이 있습니다. 새로고침 후 다시 저장해 주세요."},412);
       if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(null,415);
       const text = await request.text();
@@ -58,7 +58,7 @@ export default {
       const result = await env.DB.prepare("UPDATE release SET manifest=?, revision=revision+1 WHERE id=1 AND revision=?")
         .bind(JSON.stringify(manifest),row.revision).run();
       if (result.meta.changes !== 1) return reply({error:"설정이 변경되었습니다. 새로고침해 주세요."},412);
-      return reply(manifest,200,{ETag:etag(row.revision+1)});
+      return reply(manifest,200,{ETag:etag(row.revision+1), "X-ZooPuzzle-Revision":String(row.revision+1)});
     } catch { return reply({error:"Cloudflare에서 버전 설정을 처리할 수 없습니다."},503); }
   }
 };
