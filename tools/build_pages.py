@@ -32,7 +32,7 @@ def art(name,alt,cls='',priority=False):
 
 def game_support(animal=False):
     prefix='/' if animal else '/popora/'
-    contact='mailto:info@anshin-labs.com?subject=Animal%20Rescue%20Support' if animal else '/popora/support.html'
+    contact='/support/' if animal else '/popora/support.html'
     return f'<div class="support-links"><a href="{contact}">Contact support ↗</a><a href="{prefix}privacy.html">Privacy policy</a><a href="{prefix}delete-account.html">Delete account</a></div>'
 
 # The standalone ZooPuzzle homepage is maintained directly in index.html.
