@@ -1,96 +1,498 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f4e8">
-  <title>たすけて！アニマルレスキュー｜ダウンロード</title>
-  <meta name="description" content="同じ動物を3匹そろえて救出するパズルゲーム。スマートフォンでダウンロードできます。">
-  <meta property="og:title" content="たすけて！アニマルレスキュー">
-  <meta property="og:description" content="同じ動物を3匹そろえて、救助トラックを出発させよう！">
-  <meta property="og:locale" content="ja_JP">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ea">
+  <title>ZooPuzzle · Download for iOS &amp; Android</title>
+  <meta name="description" content="Download ZooPuzzle: Help! Animal Rescue free on the App Store and Google Play. Scan the QR code or open directly on your phone.">
+  <meta property="og:title" content="ZooPuzzle · Help! Animal Rescue">
+  <meta property="og:description" content="Match three long animals, grow your woodland village, and collect 5 glowing rarity tiers.">
   <meta property="og:image" content="https://zoopuzzle.nyanko.world/assets/zoopuzzle/rescue.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zoopuzzle.nyanko.world/app/">
   <link rel="canonical" href="https://zoopuzzle.nyanko.world/app/">
-  <link rel="icon" href="/assets/zoopuzzle/llama.png">
+  <link rel="icon" href="/assets/zoopuzzle/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/zoopuzzle/icon-192.png">
   <style>
     :root {
       color-scheme: light;
-      color: #293f34;
-      background: #f8f4e8;
-      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      --bg: #f5f4ea;
+      --ink: #1b2c22;
+      --muted: #506558;
+      --accent: #1f8650;
+      --card: #fffdf7;
+      --border: #dfd6be;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
     body {
-      margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: clamp(16px, 5vw, 64px);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Hiragino Sans", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 40px);
+      gap: 18px;
+      word-break: keep-all;
     }
-    main {
-      width: min(100%, 900px);
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    img { display: block; max-width: 100%; }
+    .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .ico-svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+    /* Top Mini Bar */
+    .top-bar {
+      width: min(960px, 100%);
+      background: rgba(255, 253, 247, 0.9);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(24, 48, 32, 0.06);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .home-link {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .home-link:hover { color: var(--accent); background: rgba(31, 134, 80, 0.08); }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(120, 145, 130, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .lang-switch button {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.72;
+      transition: background 0.2s, color 0.2s, opacity 0.2s;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; opacity: 1; }
+
+    /* Main Split Download Card */
+    .dl-card {
+      width: min(960px, 100%);
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
+      grid-template-columns: 0.94fr 1.06fr;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 34px;
       overflow: hidden;
-      background: #fffdf6;
-      border: 1px solid #d9d1ba;
-      border-radius: 18px;
-      box-shadow: 0 12px 32px #443b1c0e;
+      box-shadow: 0 24px 56px rgba(32, 46, 28, 0.1);
     }
-    .scene { width: 100%; height: 100%; contain: size; object-fit: cover; object-position: 50% 72%; }
-    .panel { padding: clamp(24px, 4vw, 52px); text-align: center; align-self: center; }
-    h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.4; letter-spacing: -.04em; }
-    h1 span { display: block; margin-bottom: 3px; font-size: .64em; color: #9d502e; }
-    p { margin: 18px 0; line-height: 1.8; }
-    .qr { display: block; width: min(246px, 100%); height: auto; margin: 0 auto; image-rendering: pixelated; }
-    .mobile, .handheld .desktop { display: none; }
-    .handheld .mobile { display: block; }
-    details { margin: 14px auto 0; font-size: 14px; line-height: 1.7; }
-    summary { color: #4d604e; cursor: pointer; }
-    .stores { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
-    a { color: #315b42; text-underline-offset: 4px; padding-block: 6px; }
-    :focus-visible { outline: 3px solid #a4512d; outline-offset: 4px; }
-    @media (max-width: 650px) {
-      main { grid-template-columns: 1fr; max-width: 420px; }
-      .scene { height: clamp(130px, 28vh, 205px); object-position: 50% 54%; }
-      .panel { padding: 24px 16px; }
+
+    /* Left Visual Showcase */
+    .art-side {
+      position: relative;
+      min-height: 540px;
+      overflow: hidden;
+      background: #d8eee0;
+    }
+    .art-side > img.scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 62%;
+    }
+    .art-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 36, 26, 0.05) 0%, rgba(18, 36, 26, 0.1) 52%, rgba(18, 36, 26, 0.78) 100%);
+    }
+    .art-overlay {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 30px rgba(12, 28, 18, 0.24);
+    }
+    .art-app-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .art-app-row img.app-ico {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+    .art-app-row strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: #182a20;
+      line-height: 1.25;
+    }
+    .art-app-row span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f6659;
+      margin-top: 2px;
+    }
+    .art-pets {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #dfd4b8;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+    }
+    .art-pets img {
+      height: 44px;
+      width: auto;
+      filter: drop-shadow(0 3px 4px rgba(24, 38, 28, 0.14));
+    }
+
+    /* Right Download Panel */
+    .panel {
+      padding: clamp(28px, 4vw, 46px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e6f5eb;
+      border: 1.5px solid #bfe3cc;
+      color: #1a7343;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      margin: 14px 0 8px;
+      color: var(--ink);
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .sub-copy {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 360px;
+    }
+
+    /* QR Showcase Box */
+    .qr-wrap {
+      margin: 22px 0 20px;
+      padding: 18px 22px 14px;
+      background: #f5efe0;
+      border: 1.5px solid #e0d5b9;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1.5px solid #e5dbc3;
+      box-shadow: 0 8px 20px rgba(48, 38, 18, 0.08);
+    }
+    .qr-frame img {
+      width: 174px;
+      height: 174px;
+      image-rendering: pixelated;
+    }
+    .qr-note {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #5b4d34;
+    }
+
+    /* Mobile Redirect Status (hidden on desktop) */
+    .mobile-status {
+      display: none;
+      margin: 22px 0 18px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: #e8f6ed;
+      border: 1.5px solid #b6dfc5;
+      color: #18663b;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    .handheld .qr-wrap { display: none; }
+    .handheld .mobile-status { display: block; }
+
+    /* Direct Store Buttons */
+    .store-stack {
+      width: 100%;
+      max-width: 340px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .store-btn:hover { transform: translateY(-2px); }
+    .store-btn.ios {
+      background: #17271e;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(23, 39, 30, 0.2);
+    }
+    .store-btn.android {
+      background: #1f8650;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(31, 134, 80, 0.24);
+    }
+
+    .panel-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #ece4cf;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .panel-foot a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .dl-card { grid-template-columns: 1fr; max-width: 440px; }
+      .art-side { min-height: 260px; }
+      .art-pets { display: none; }
+      .home-link { display: none; }
+      .store-stack { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <img class="scene" src="/assets/zoopuzzle/rescue.webp" width="540" height="960" alt="">
-    <section class="panel" aria-labelledby="game-title">
-      <h1 id="game-title"><span>たすけて！</span>アニマルレスキュー</h1>
-      <div class="desktop">
-        <p>スマートフォンのカメラで<br>QRコードを読み取ってください。</p>
-        <img class="qr" src="/app/download-qr.png" width="410" height="410" alt="ゲームをダウンロードするためのQRコード">
+  <header class="top-bar">
+    <a class="brand" href="/" aria-label="ZooPuzzle homepage">
+      <img src="/assets/zoopuzzle/icon.webp" alt="ZooPuzzle icon" width="34" height="34">
+      <div>ZooPuzzle<small data-i18n="subtitle">Help! Animal Rescue</small></div>
+    </a>
+    <div class="top-right">
+      <a class="home-link" href="/" data-i18n="homeLink">← Explore Story</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="ko">KO</button>
+        <button type="button" data-lang="ja">JA</button>
       </div>
-      <p class="mobile" role="status">ストアを開いています。<br>自動で開かない場合は、下のリンクをタップしてください。</p>
-      <details id="store-links">
-        <summary>ストアを選んで開く</summary>
-        <div class="stores">
-          <a id="ios" href="https://apps.apple.com/app/id6759999423">iPhone・iPad で開く</a>
-          <a id="android" href="https://play.google.com/store/apps/details?id=com.toruyoshida.ZooPuzzle">Android で開く</a>
+    </div>
+  </header>
+
+  <main class="dl-card">
+    <div class="art-side">
+      <img class="scene" src="/assets/zoopuzzle/rescue.webp" width="540" height="960" alt="ZooPuzzle rescue scene in the sunlit paper forest">
+      <div class="art-vignette" aria-hidden="true"></div>
+      <div class="art-overlay">
+        <div class="art-app-row">
+          <img class="app-ico" src="/assets/zoopuzzle/icon.webp" width="50" height="50" alt="ZooPuzzle app icon">
+          <div>
+            <strong data-i18n="appTitle">ZooPuzzle: Animal Rescue</strong>
+            <span data-i18n="appMeta">Free Download · iOS &amp; Android</span>
+          </div>
         </div>
-      </details>
+        <div class="art-pets" aria-hidden="true">
+          <img class="pixel" src="/assets/zoopuzzle/lion.png" alt="">
+          <img class="pixel" src="/assets/zoopuzzle/llama.png" alt="">
+          <img class="pixel" src="/assets/zoopuzzle/crocodile.png" alt="">
+          <img class="pixel" src="/assets/zoopuzzle/long-cat.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="game-title">
+      <span class="kicker" data-i18n="kicker">🐾 Smart Store Download</span>
+      <h1 id="game-title" data-i18n="headline">Play ZooPuzzle<br><em>on your phone!</em></h1>
+      <p class="sub-copy" data-i18n="subCopy">Match three long animals, grow your woodland village, and collect 5 glowing rarity tiers.</p>
+
+      <div class="qr-wrap">
+        <div class="qr-frame">
+          <img src="/app/download-qr.png" width="174" height="174" alt="QR code to download ZooPuzzle on iOS or Android">
+        </div>
+        <span class="qr-note" data-i18n="qrNote">📷 Point your phone camera at the QR code</span>
+      </div>
+
+      <p class="mobile-status" role="status" data-i18n="mobileMsg">Opening the store automatically…<br>If nothing happens, tap your store below.</p>
+
+      <div class="store-stack">
+        <a id="ios" class="store-btn ios" href="https://apps.apple.com/app/id6759999423">
+          <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+          <span data-i18n="iosBtn">App Store</span>
+        </a>
+        <a id="android" class="store-btn android" href="https://play.google.com/store/apps/details?id=com.toruyoshida.ZooPuzzle">
+          <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.7v15.8c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zm-11.1 6.7l9.2-9.2 2.2 2.2-10.2 5.8c-.5.3-.9.3-1.2 1.2zM4.5 2.8l11.4 6.5-2.2 2.2-9.2-9.2c.3.1.6.2 1 .5z"/></svg>
+          <span data-i18n="androidBtn">Google Play</span>
+        </a>
+      </div>
+
+      <div class="panel-foot">
+        <a href="/" data-i18n="footHome">Game Homepage</a>
+        <a href="/support/" data-i18n="footSupport">Player Support</a>
+        <a href="/privacy.html" data-i18n="footPrivacy">Privacy</a>
+      </div>
     </section>
   </main>
+
   <script>
-    const ua = navigator.userAgent;
-    const isIPadDesktop = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-    let store;
-    if (/Android/i.test(ua) || navigator.userAgentData?.platform === "Android") {
-      store = "android";
-    } else if (/iPhone|iPad|iPod/i.test(ua) || isIPadDesktop) {
-      store = "ios";
-    }
-    if (store) {
-      document.documentElement.classList.add("handheld");
-      document.getElementById("store-links").open = true;
-      location.replace(document.getElementById(store).href);
-    }
+    (() => {
+      const I18N = {
+        en: {
+          subtitle: 'Help! Animal Rescue',
+          homeLink: '← Explore Story',
+          appTitle: 'ZooPuzzle: Animal Rescue',
+          appMeta: 'Free Download · iOS & Android',
+          kicker: '🐾 Smart Store Download',
+          headline: 'Play ZooPuzzle<br><em>on your phone!</em>',
+          subCopy: 'Match three long animals, grow your woodland village, and collect 5 glowing rarity tiers.',
+          qrNote: '📷 Point your phone camera at the QR code',
+          mobileMsg: 'Opening the store automatically…<br>If nothing happens, tap your store below.',
+          iosBtn: 'App Store',
+          androidBtn: 'Google Play',
+          footHome: 'Game Homepage',
+          footSupport: 'Player Support',
+          footPrivacy: 'Privacy'
+        },
+        ko: {
+          subtitle: '동물구조대',
+          homeLink: '← 게임 소개 보기',
+          appTitle: 'ZooPuzzle · 동물구조대',
+          appMeta: '무료 다운로드 · iOS & Android',
+          kicker: '🐾 스마트폰 바로 다운로드',
+          headline: '스마트폰에서 바로<br><em>동물구조대 시작하기!</em>',
+          subCopy: '길쭉한 동물 3마리를 모아 구조하고, 80스테이지 숲속 마을과 5등급 희귀 도감을 완성해 보세요.',
+          qrNote: '📷 스마트폰 카메라로 QR 코드를 스캔하세요',
+          mobileMsg: '스토어로 자동 이동하고 있어요…<br>열리지 않으면 아래 스토어 버튼을 눌러주세요.',
+          iosBtn: 'App Store',
+          androidBtn: 'Google Play',
+          footHome: '홈페이지',
+          footSupport: '고객지원',
+          footPrivacy: '개인정보처리방침'
+        },
+        ja: {
+          subtitle: 'どうぶつレスキュー',
+          homeLink: '← 公式サイトへ',
+          appTitle: 'たすけて！アニマルレスキュー',
+          appMeta: '無料ダウンロード · iOS & Android',
+          kicker: '🐾 スマホで今すぐダウンロード',
+          headline: 'たすけて！<br><em>アニマルレスキュー</em>',
+          subCopy: 'のっぽな動物を3匹そろえてレスキュー！育つ森の村と5段階レア図鑑を楽しもう。',
+          qrNote: '📷 スマホのカメラでQRコードを読み取ってください',
+          mobileMsg: 'ストアを自動で開いています…<br>開かない場合は下のボタンをタップしてください。',
+          iosBtn: 'App Store',
+          androidBtn: 'Google Play',
+          footHome: '公式サイト',
+          footSupport: 'サポート',
+          footPrivacy: 'プライバシー'
+        }
+      };
+
+      const qs = new URLSearchParams(location.search);
+      let lang = qs.get('lang');
+      if (!lang || !I18N[lang]) lang = 'en';
+
+      function applyLang(code) {
+        if (!I18N[code]) return;
+        lang = code;
+        document.documentElement.lang = code;
+        const t = I18N[code];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (t[k] !== undefined) el.innerHTML = t[k];
+        });
+        document.querySelectorAll('.lang-switch button').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === code);
+        });
+      }
+
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.addEventListener('click', () => applyLang(b.dataset.lang));
+      });
+      applyLang(lang);
+
+      // Preserve instant automatic mobile OS routing to App Store / Google Play!
+      if (!qs.has('preview')) {
+        const ua = navigator.userAgent;
+        const isIPadDesktop = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        let store;
+        if (/Android/i.test(ua) || navigator.userAgentData?.platform === 'Android') {
+          store = 'android';
+        } else if (/iPhone|iPad|iPod/i.test(ua) || isIPadDesktop) {
+          store = 'ios';
+        }
+        if (store) {
+          document.documentElement.classList.add('handheld');
+          location.replace(document.getElementById(store).href);
+        }
+      }
+    })();
   </script>
 </body>
 </html>
