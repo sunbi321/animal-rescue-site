@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="./story.css">
 </head>
 <body class="theme-prologue">
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
 
   <!-- Sticky Glass Navigation -->
@@ -56,7 +55,7 @@
 
   <main>
     <!-- ================================================================
-         PROLOGUE · CALM, STEADY PAPER FOREST HERO
+         PROLOGUE · CALM, ROCK-STEADY PAPER FOREST HERO
          ================================================================ -->
     <section id="prologue" class="story-chapter prologue" data-theme="prologue">
       <div class="wrap">
@@ -93,7 +92,6 @@
           </div>
         </div>
 
-        <!-- Calm Interactive Squishable Meadow Parade (squishes on hover/tap only!) -->
         <div class="meadow-parade reveal in-view delay-2">
           <div class="meadow-label" data-i18n="meadowLabel">🐾 Tap or hover the animals — watch them squish!</div>
           <div class="squish-row" aria-label="Interactive animal characters">
@@ -113,7 +111,7 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 01 · LIVE ANIMATED PUZZLE SOLVING INSIDE PHONE!
+         CHAPTER 01 · SILKY 60FPS CANVAS MATCH-3 RESCUE DEMO
          ================================================================ -->
     <section id="ch1" class="story-chapter" data-theme="ch1">
       <div class="wrap">
@@ -121,62 +119,45 @@
           <div class="reveal">
             <span class="chapter-kicker" data-i18n="ch1Kicker">CHAPTER 01 · MATCH-3 SORT PUZZLE</span>
             <h2 class="chapter-title" data-i18n="ch1Title">Slide into open pens,<br><em>rescue three at once!</em></h2>
-            <p class="chapter-lead" data-i18n="ch1Lead">Bring 3 matching long animals together and watch them squish with joy before hopping onto the rescue truck. Easy one-hand controls with endlessly satisfying puzzle flow.</p>
+            <p class="chapter-lead" data-i18n="ch1Lead">Drag or tap any long animal into an open slot. When three matching friends unite in the same pen, they squish with joy and hop straight onto the rescue truck.</p>
 
-            <!-- Playable Mini Papercraft Pen -->
-            <div class="rescue-demo-card">
-              <div class="demo-head">
-                <strong data-i18n="demoTitle">🎮 Try rescuing 3 Lions right here</strong>
-                <button type="button" class="demo-replay" id="demo-replay" data-i18n="demoReplay">Replay ↻</button>
+            <div class="step-cards">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <div><strong data-i18n="s1t">Pick up &amp; slide naturally</strong><p data-i18n="s1d">Smooth one-hand sorting designed to feel responsive and effortless.</p></div>
               </div>
-              <div class="papercraft-pen" aria-live="polite">
-                <div class="pen-slot"></div>
-                <div class="pen-slot"></div>
-                <div class="pen-slot"></div>
-                <div class="rescue-banner" id="rescue-banner">
-                  <span data-i18n="demoDone">🎉 Rescued! +1</span>
-                  <small data-i18n="demoDoneSub">The rescue truck is heading to your village!</small>
-                </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <div><strong data-i18n="s2t">Squish three matching friends</strong><p data-i18n="s2d">Three identical animals bounce together and clear the pen instantly.</p></div>
               </div>
-              <div class="demo-tray">
-                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #1</button>
-                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #2</button>
-                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #3</button>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <div><strong data-i18n="s3t">Waiting animals step right up</strong><p data-i18n="s3d">Keep clearing pens to rescue every friend waiting in the queue.</p></div>
               </div>
+            </div>
+
+            <div class="live-pill-bar">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="liveDemoNote">Live 60fps gameplay preview running inside the phone</span>
             </div>
           </div>
 
-          <!-- LIVE AUTO-SOLVING PAPERCRAFT PUZZLE PHONE -->
           <div class="visual-col reveal delay-1">
-            <div class="sticker-deco" style="left:8px;bottom:48px;transform:rotate(-8deg);"><img class="pixel" src="./assets/zoopuzzle/llama.png" alt="Llama"></div>
+            <div class="sticker-deco" style="left:6px;bottom:48px;transform:rotate(-8deg);"><img class="pixel" src="./assets/zoopuzzle/llama.png" alt="Llama"></div>
             <div class="phone-mockup">
               <span class="phone-speaker" aria-hidden="true"></span>
-              <div class="phone-screen live-board-screen" id="live-puzzle-screen" aria-label="Live animated ZooPuzzle match-3 demonstration">
-                <div class="game-hud">
-                  <span class="hud-pill">Lv. 5</span>
-                  <span class="hud-dark">⏱ 04:52</span>
-                  <span class="hud-dark" id="live-puzzle-count">14/18</span>
-                  <span class="hud-pause">❚❚</span>
-                </div>
-                <div class="board-tray" id="live-puzzle-tray">
-                  <div class="board-grid-3x3" id="live-puzzle-grid"></div>
-                </div>
-                <div class="game-toolbar">
-                  <span class="tb-coin">🪙 1280</span>
-                  <span class="tb-chip">↩ Undo</span>
-                  <span class="tb-chip">🔀 Shuffle</span>
-                  <span class="tb-chip">🧲 Magnet</span>
-                </div>
+              <div class="phone-canvas-wrap">
+                <canvas id="puzzle-canvas" width="600" height="1160" aria-label="Live 60fps ZooPuzzle match-3 animation"></canvas>
               </div>
             </div>
-            <div class="sticker-deco" style="right:10px;top:44px;transform:rotate(8deg);"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"></div>
+            <div class="sticker-deco" style="right:8px;top:44px;transform:rotate(8deg);"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER 02 · LIVE ANIMATED GIMMICK BREAKING INSIDE PHONE!
+         CHAPTER 02 · SILKY 60FPS CANVAS GIMMICK BREAKING SHOWCASE
          ================================================================ -->
     <section id="ch2" class="story-chapter" data-theme="ch2">
       <div class="wrap">
@@ -184,7 +165,7 @@
           <div class="reveal">
             <span class="chapter-kicker" data-i18n="ch2Kicker">CHAPTER 02 · 10+ SPECIAL GIMMICKS</span>
             <h2 class="chapter-title" data-i18n="ch2Title">Deeper in the woods,<br><em>clever surprises await!</em></h2>
-            <p class="chapter-lead" data-i18n="ch2Lead">Every stage introduces fresh tactical twists — crack frosty ice, pop mystery bushes, slide heart-linked duos, and unlock gates, each taught with bite-sized tutorials.</p>
+            <p class="chapter-lead" data-i18n="ch2Lead">Every stage introduces fresh tactical twists — shatter icy pens, burst mystery bushes, slide heart-linked duos together, and unlock sealed gates.</p>
 
             <div class="gimmick-list">
               <button type="button" class="gimmick-pill active" data-gimmick="0">
@@ -193,11 +174,11 @@
               </button>
               <button type="button" class="gimmick-pill" data-gimmick="1">
                 <span class="g-ico">🌿</span>
-                <div><strong data-i18n="g2t">Mystery Bushes</strong><p data-i18n="g2d">Pop leafy ? bushes open to reveal hidden friends.</p></div>
+                <div><strong data-i18n="g2t">Mystery Bushes</strong><p data-i18n="g2d">Burst leafy ? bushes open to reveal hidden friends.</p></div>
               </button>
               <button type="button" class="gimmick-pill" data-gimmick="2">
                 <span class="g-ico">💖</span>
-                <div><strong data-i18n="g3t">Heart Duos</strong><p data-i18n="g3d">Heart-linked buddies slide together as one pair.</p></div>
+                <div><strong data-i18n="g3t">Heart Duos</strong><p data-i18n="g3d">Heart-linked buddies leap together as one pair.</p></div>
               </button>
               <button type="button" class="gimmick-pill" data-gimmick="3">
                 <span class="g-ico">🔐</span>
@@ -206,68 +187,22 @@
             </div>
           </div>
 
-          <!-- LIVE BREAKING 4-GIMMICK BOARD PHONE -->
           <div class="visual-col reveal delay-1">
-            <div class="sticker-deco" style="left:10px;top:46px;transform:rotate(-7deg);"><img class="pixel" src="./assets/zoopuzzle/flamingo.png" alt="Flamingo"></div>
+            <div class="sticker-deco" style="left:8px;top:46px;transform:rotate(-7deg);"><img class="pixel" src="./assets/zoopuzzle/flamingo.png" alt="Flamingo"></div>
             <div class="phone-mockup">
               <span class="phone-speaker" aria-hidden="true"></span>
-              <div class="phone-screen live-board-screen lavender" id="live-gimmick-screen" aria-label="Live animated gimmick-breaking showcase">
-                <div class="game-hud">
-                  <span class="hud-pill">Lv. 24</span>
-                  <span class="hud-dark">⏱ 05:00</span>
-                  <span class="hud-dark">12/18</span>
-                  <span class="hud-pause">❚❚</span>
-                </div>
-                <div class="board-tray">
-                  <div class="g-board-2x2">
-                    <!-- Cell 0: Frozen Ice -->
-                    <div class="g-cell spotlit" id="g-cell-0">
-                      <img class="ani pixel" src="./assets/zoopuzzle/penguin.png" alt="Penguin">
-                      <img class="ani pixel" src="./assets/zoopuzzle/lion.png" alt="Lion">
-                      <img class="ani pixel" src="./assets/zoopuzzle/elephant.png" alt="Elephant">
-                      <div class="ice-overlay" id="g-ice"></div>
-                      <span class="g-cell-tag" id="g-ice-tag" style="color:#1b74b8;border-color:#7cc4f8;">❄️ 2</span>
-                    </div>
-                    <!-- Cell 1: Mystery Bushes -->
-                    <div class="g-cell" id="g-cell-1">
-                      <img class="ani pixel" src="./assets/zoopuzzle/flamingo.png" alt="Flamingo">
-                      <img class="ani pixel" src="./assets/zoopuzzle/tiger.png" alt="Tiger">
-                      <img class="ani pixel" src="./assets/zoopuzzle/red-panda.png" alt="Red Panda">
-                      <div class="bush-cover b-left" id="g-bush-l">?</div>
-                      <div class="bush-cover b-right" id="g-bush-r">?</div>
-                      <span class="g-cell-tag" id="g-bush-tag" style="color:#237532;border-color:#72c77c;">🌿 Mystery</span>
-                    </div>
-                    <!-- Cell 2: Heart Duo -->
-                    <div class="g-cell" id="g-cell-2">
-                      <div class="duo-pair" id="g-duo-pair">
-                        <img class="ani pixel" src="./assets/zoopuzzle/fox.png" alt="Fox">
-                        <img class="ani pixel" src="./assets/zoopuzzle/fox.png" alt="Fox">
-                        <span class="heart-link">♥</span>
-                      </div>
-                      <img class="ani pixel" src="./assets/zoopuzzle/fox.png" alt="Fox">
-                      <span class="g-cell-tag" id="g-duo-tag" style="color:#d6336c;border-color:#ff9bb8;">💖 Heart Duo</span>
-                    </div>
-                    <!-- Cell 3: Lock Gate -->
-                    <div class="g-cell" id="g-cell-3">
-                      <img class="ani pixel" src="./assets/zoopuzzle/llama.png" alt="Llama">
-                      <img class="ani pixel" src="./assets/zoopuzzle/rabbit.png" alt="Rabbit">
-                      <img class="ani pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile">
-                      <div class="lock-overlay" id="g-lock"><span class="lock-icon">🔓</span></div>
-                      <span class="g-cell-tag" id="g-lock-tag" style="color:#b87408;border-color:#f2c96b;">🪙 100</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-status-bar" id="g-status-bar">❄️ Cracking Frozen Ice (2 → 1 → Shatter!)</div>
+              <div class="phone-canvas-wrap" style="background:#e4dff6;">
+                <canvas id="gimmick-canvas" width="600" height="1160" aria-label="Live 60fps ZooPuzzle gimmick-breaking showcase"></canvas>
               </div>
             </div>
-            <div class="sticker-deco" style="right:10px;bottom:46px;transform:rotate(7deg);"><img class="pixel" src="./assets/zoopuzzle/tiger.png" alt="Tiger"></div>
+            <div class="sticker-deco" style="right:8px;bottom:46px;transform:rotate(7deg);"><img class="pixel" src="./assets/zoopuzzle/tiger.png" alt="Tiger"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER 03 · LIVING MOVING ENGLISH VILLAGE INSIDE PHONE!
+         CHAPTER 03 · ROCK-STEADY LIVE GODOT ENGLISH VILLAGE
          ================================================================ -->
     <section id="ch3" class="story-chapter" data-theme="ch3">
       <div class="wrap">
@@ -275,32 +210,29 @@
           <div class="reveal">
             <span class="chapter-kicker" data-i18n="ch3Kicker">CHAPTER 03 · 80-STAGE GROWING VILLAGE</span>
             <h2 class="chapter-title" data-i18n="ch3Title">From a tiny sprout to<br><em>a living forest village!</em></h2>
-            <p class="chapter-lead" data-i18n="ch3Lead">Start with a single baby acorn sprout. As you clear stages, cozy homes organically grow, bridges open with dazzling fireworks at Lv.51 &amp; Lv.75, and your village comes alive.</p>
+            <p class="chapter-lead" data-i18n="ch3Lead">Start with a single baby acorn sprout. Clear stages to watch acorn homes grow, bridges open with real fireworks at Lv.51 &amp; Lv.75, and your waterwheel &amp; animal neighbors come alive.</p>
 
             <div class="village-card">
               <div class="stage-tabs" role="tablist" aria-label="Village growth stages">
-                <button type="button" class="stage-tab active"><strong>Lv. 1</strong><span>Baby Sprout</span></button>
+                <button type="button" class="stage-tab"><strong>Lv. 1</strong><span>Baby Sprout</span></button>
                 <button type="button" class="stage-tab"><strong>Lv. 16</strong><span>Growing Homes</span></button>
                 <button type="button" class="stage-tab"><strong>Lv. 51</strong><span>Bridge &amp; Fireworks</span></button>
-                <button type="button" class="stage-tab"><strong>Lv. 80</strong><span>Full Village</span></button>
+                <button type="button" class="stage-tab active"><strong>Lv. 80</strong><span>Full Village</span></button>
               </div>
               <div class="growth-bar-track"><div class="growth-bar-fill" id="growth-bar-fill"></div></div>
-              <p class="stage-caption" id="stage-caption">🌱 Your cozy journey begins with a single baby acorn sprout.</p>
+              <p class="stage-caption" id="stage-caption">🏡 Spinning waterwheel, flickering campfire &amp; strolling friends in full bloom!</p>
             </div>
           </div>
 
           <div class="visual-col reveal delay-1">
-            <div class="phone-mockup village-viewport">
+            <div class="phone-mockup">
               <span class="phone-speaker" aria-hidden="true"></span>
               <span class="firework-badge" id="firework-badge" data-i18n="fwBadge">🎆 Bridge Unlocked!</span>
-              <div class="village-stack" id="village-stack">
-                <img class="v-bg active" src="./assets/zoopuzzle/village-lv1.webp" alt="Lv.1 baby acorn sprout village (English UI)">
+              <div class="village-stack">
+                <img class="v-bg" src="./assets/zoopuzzle/village-lv1.webp" alt="Lv.1 baby acorn sprout village (English UI)">
                 <img class="v-bg" src="./assets/zoopuzzle/village-lv16.webp" alt="Lv.16 growing acorn houses (English UI)">
-                <img class="v-bg" src="./assets/zoopuzzle/village-lv51.webp" alt="Lv.51 bridge opening with fireworks (English UI)">
-                <img class="v-bg" src="./assets/zoopuzzle/village-lv80.webp" alt="Lv.80 complete woodland animal village (English UI)">
-                <img class="v-walker w1 pixel" src="./assets/zoopuzzle/lion.png" alt="" aria-hidden="true">
-                <img class="v-walker w2 pixel" src="./assets/zoopuzzle/rabbit.png" alt="" aria-hidden="true">
-                <canvas id="village-fx-canvas" aria-hidden="true"></canvas>
+                <img class="v-bg" src="./assets/zoopuzzle/village-lv51.webp" alt="Lv.51 live bridge-opening fireworks (English UI)">
+                <img class="v-bg active" src="./assets/zoopuzzle/village-lv80.webp" alt="Lv.80 live animated woodland animal village (English UI)">
               </div>
             </div>
           </div>
@@ -309,7 +241,7 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 04 · REAL HORIZONTAL DRAG-AND-ROLL PARCHMENT SCROLL DEX!
+         CHAPTER 04 · REAL HORIZONTAL DRAG-AND-ROLL PARCHMENT SCROLL DEX
          ================================================================ -->
     <section id="ch4" class="story-chapter" data-theme="ch4">
       <div class="wrap" style="width:100%;">
@@ -320,9 +252,7 @@
           <span class="drag-hint-pill" data-i18n="dragHint">👆 Drag the parchment left or right — or tap a rarity card below!</span>
         </div>
 
-        <!-- REAL HORIZONTAL ROLLING PARCHMENT SCROLL MACHINE -->
         <div class="scroll-machine reveal delay-1" id="scroll-machine">
-          <!-- Left Wooden Roller (starts thin, grows thicker as you roll forward!) -->
           <div class="roller-assembly" aria-hidden="true">
             <div class="roller-cap">
               <svg id="cap-lt" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#f2deb0" stroke="#593514" stroke-width="2.5"/><path d="M18 18 m-8.5 0 a8.5 8.5 0 1 1 17 0 a6 6 0 1 1 -12 0 a3.5 3.5 0 1 1 7 0" fill="none" stroke="#8a5a24" stroke-width="2" stroke-linecap="round"/></svg>
@@ -333,12 +263,10 @@
             </div>
           </div>
 
-          <!-- Draggable Horizontal Parchment Window -->
           <div class="scroll-window" id="scroll-window" aria-label="Draggable animal dex parchment scroll">
             <div class="scroll-track" id="scroll-track"></div>
           </div>
 
-          <!-- Right Wooden Roller (starts thick, grows thinner as you roll forward!) -->
           <div class="roller-assembly" aria-hidden="true">
             <div class="roller-cap">
               <svg id="cap-rt" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#f2deb0" stroke="#593514" stroke-width="2.5"/><path d="M18 18 m-8.5 0 a8.5 8.5 0 1 1 17 0 a6 6 0 1 1 -12 0 a3.5 3.5 0 1 1 7 0" fill="none" stroke="#8a5a24" stroke-width="2" stroke-linecap="round"/></svg>
@@ -350,7 +278,6 @@
           </div>
         </div>
 
-        <!-- 5 Interactive Glowing Collector Cards -->
         <div class="rare-deck reveal delay-2">
           <button type="button" class="rare-card active" style="--rc:#2fa866;--rg:rgba(47,168,102,0.28);">
             <img class="pixel" src="./assets/zoopuzzle/long-cat.png" alt="Rare Long Cat">
@@ -377,7 +304,7 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 05 · LIVE 1V1 SPEED BATTLE
+         CHAPTER 05 · REDESIGNED LIVE 1V1 DUAL-BOARD BATTLE ARENA
          ================================================================ -->
     <section id="ch5" class="story-chapter" data-theme="ch5">
       <div class="wrap">
@@ -385,28 +312,55 @@
           <div class="reveal">
             <span class="chapter-kicker" data-i18n="ch5Kicker">CHAPTER 05 · LIVE 1V1 SPEED BATTLE</span>
             <h2 class="chapter-title" data-i18n="ch5Title">Same puzzle board,<br><em>thrilling real-time duel!</em></h2>
-            <p class="chapter-lead" data-i18n="ch5Lead">Pure skill, zero luck gap. Face a live rival on the exact same board layout and race to see who rescues every animal first!</p>
+            <p class="chapter-lead" data-i18n="ch5Lead">Pure skill, zero luck gap. Watch your rival's live mini-board at the top while you race through the exact same layout below to finish first!</p>
 
-            <div class="race-widget" id="race-widget">
-              <div class="race-row">
-                <div class="race-label"><span data-i18n="raceYou">You · ForestCrew</span><span style="color:#1f8a52;">17 / 18</span></div>
-                <div class="race-track"><div class="race-fill you"></div></div>
+            <!-- Redesigned Symmetrical Live Head-to-Head Card -->
+            <div class="arena-card">
+              <div class="arena-top">
+                <span class="arena-seed" data-i18n="arenaSeed">⚔️ IDENTICAL BOARD · LIVE DUEL</span>
+                <button type="button" class="arena-restart" id="battle-restart" data-i18n="battleRestart">Restart Race ↻</button>
               </div>
-              <div class="race-row">
-                <div class="race-label"><span data-i18n="raceRival">Rival · PaperBoat</span><span style="color:#d63e28;">14 / 18</span></div>
-                <div class="race-track"><div class="race-fill rival"></div></div>
+              <div class="duel-versus">
+                <div class="duel-player you">
+                  <img class="pixel" src="./assets/zoopuzzle/lion.png" alt="You">
+                  <span class="dp-name" data-i18n="raceYou">You · ForestCrew</span>
+                  <strong class="dp-score" id="you-score-num">0 / 18</strong>
+                </div>
+                <div class="duel-vs-pill" aria-hidden="true">VS</div>
+                <div class="duel-player rival">
+                  <img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Rival">
+                  <span class="dp-name" data-i18n="raceRival">Rival · PaperBoat</span>
+                  <strong class="dp-score" id="rival-score-num">0 / 18</strong>
+                </div>
+              </div>
+              <div class="arena-bars">
+                <div class="arena-bar-row">
+                  <span style="color:#19804b;" data-i18n="shortYou">YOU</span>
+                  <div class="arena-track"><div class="arena-fill you" id="you-bar-fill"></div></div>
+                  <span id="you-pct" style="text-align:right;color:#19804b;">0%</span>
+                </div>
+                <div class="arena-bar-row">
+                  <span style="color:#d63e28;" data-i18n="shortRival">RIVAL</span>
+                  <div class="arena-track"><div class="arena-fill rival" id="rival-bar-fill"></div></div>
+                  <span id="rival-pct" style="text-align:right;color:#d63e28;">0%</span>
+                </div>
+              </div>
+              <div class="arena-badges">
+                <span data-i18n="ab1">🎯 Identical Starting Board</span>
+                <span data-i18n="ab2">👀 Live Rival Mini-Map</span>
+                <span data-i18n="ab3">⚡ Pure Speed &amp; Strategy</span>
               </div>
             </div>
           </div>
 
+          <!-- LIVE 60FPS DUAL-BOARD 1V1 BATTLE CANVAS PHONE -->
           <div class="visual-col reveal delay-1">
-            <div class="sticker-deco" style="left:12px;top:46px;transform:rotate(-9deg);"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt="Lion"></div>
             <div class="phone-mockup">
               <span class="phone-speaker" aria-hidden="true"></span>
-              <img data-shot="battle" src="./assets/zoopuzzle/shot-en-battle.webp" alt="Real-time 1v1 puzzle battle" loading="lazy">
-              <span class="vs-chip" aria-hidden="true">VS</span>
+              <div class="phone-canvas-wrap" style="background:#dae7ef;">
+                <canvas id="battle-canvas" width="600" height="1160" aria-label="Live 60fps dual-board 1v1 speed battle"></canvas>
+              </div>
             </div>
-            <div class="sticker-deco" style="right:12px;top:46px;transform:rotate(9deg);"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"></div>
           </div>
         </div>
       </div>
