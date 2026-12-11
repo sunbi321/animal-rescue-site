@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4e8">
+  <title>たすけて！アニマルレスキュー｜ダウンロード</title>
+  <meta name="description" content="同じ動物を3匹そろえて救出するパズルゲーム。スマートフォンでダウンロードできます。">
+  <meta property="og:title" content="たすけて！アニマルレスキュー">
+  <meta property="og:description" content="同じ動物を3匹そろえて、救助トラックを出発させよう！">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://zoopuzzle.nyanko.world/assets/zoopuzzle/rescue.webp">
+  <link rel="canonical" href="https://zoopuzzle.nyanko.world/app/">
+  <link rel="icon" href="/assets/zoopuzzle/llama.png">
+  <style>
+    :root {
+      color-scheme: light;
+      color: #293f34;
+      background: #f8f4e8;
+      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 5vw, 64px);
+    }
+    main {
+      width: min(100%, 900px);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      overflow: hidden;
+      background: #fffdf6;
+      border: 1px solid #d9d1ba;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px #443b1c0e;
+    }
+    .scene { width: 100%; height: 100%; contain: size; object-fit: cover; object-position: 50% 72%; }
+    .panel { padding: clamp(24px, 4vw, 52px); text-align: center; align-self: center; }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.4; letter-spacing: -.04em; }
+    h1 span { display: block; margin-bottom: 3px; font-size: .64em; color: #9d502e; }
+    p { margin: 18px 0; line-height: 1.8; }
+    .qr { display: block; width: min(246px, 100%); height: auto; margin: 0 auto; image-rendering: pixelated; }
+    .mobile, .handheld .desktop { display: none; }
+    .handheld .mobile { display: block; }
+    details { margin: 14px auto 0; font-size: 14px; line-height: 1.7; }
+    summary { color: #4d604e; cursor: pointer; }
+    .stores { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+    a { color: #315b42; text-underline-offset: 4px; padding-block: 6px; }
+    :focus-visible { outline: 3px solid #a4512d; outline-offset: 4px; }
+    @media (max-width: 650px) {
+      main { grid-template-columns: 1fr; max-width: 420px; }
+      .scene { height: clamp(130px, 28vh, 205px); object-position: 50% 54%; }
+      .panel { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="scene" src="/assets/zoopuzzle/rescue.webp" width="540" height="960" alt="">
+    <section class="panel" aria-labelledby="game-title">
+      <h1 id="game-title"><span>たすけて！</span>アニマルレスキュー</h1>
+      <div class="desktop">
+        <p>スマートフォンのカメラで<br>QRコードを読み取ってください。</p>
+        <img class="qr" src="/app/download-qr.png" width="410" height="410" alt="ゲームをダウンロードするためのQRコード">
+      </div>
+      <p class="mobile" role="status">ストアを開いています。<br>自動で開かない場合は、下のリンクをタップしてください。</p>
+      <details id="store-links">
+        <summary>ストアを選んで開く</summary>
+        <div class="stores">
+          <a id="ios" href="https://apps.apple.com/app/id6759999423">iPhone・iPad で開く</a>
+          <a id="android" href="https://play.google.com/store/apps/details?id=com.toruyoshida.ZooPuzzle">Android で開く</a>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script>
+    const ua = navigator.userAgent;
+    const isIPadDesktop = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    let store;
+    if (/Android/i.test(ua) || navigator.userAgentData?.platform === "Android") {
+      store = "android";
+    } else if (/iPhone|iPad|iPod/i.test(ua) || isIPadDesktop) {
+      store = "ios";
+    }
+    if (store) {
+      document.documentElement.classList.add("handheld");
+      document.getElementById("store-links").open = true;
+      location.replace(document.getElementById(store).href);
+    }
+  </script>
+</body>
+</html>
