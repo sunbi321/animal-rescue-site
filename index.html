@@ -1,25 +1,393 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZooPuzzle · Help! Animal Rescue</title>
-<meta name="description" content="Match three animals to send the rescue truck on its way. Meet the residents of ZooPuzzle’s paper forest and get help from the Animal Rescue team.">
-<link rel="canonical" href="https://zoopuzzle.nyanko.world/">
-<meta property="og:title" content="ZooPuzzle · Help! Animal Rescue"><meta property="og:image" content="https://zoopuzzle.nyanko.world/assets/zoopuzzle/rescue.webp">
-<link rel="icon" href="./assets/zoopuzzle/llama.png"><link rel="stylesheet" href="./zoo.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZooPuzzle · Help! Animal Rescue</title>
+  <meta name="description" content="Match three long animals to send the rescue truck on its way. Grow an 80-stage woodland village, unfurl a 5-tier rare parchment dex, and race in live 1v1 puzzle battles.">
+  <link rel="canonical" href="https://zoopuzzle.nyanko.world/">
+  <meta property="og:title" content="ZooPuzzle · Help! Animal Rescue">
+  <meta property="og:description" content="Match three long animals, grow your woodland village, and collect 5 glowing rarity tiers in ZooPuzzle.">
+  <meta property="og:image" content="https://zoopuzzle.nyanko.world/assets/zoopuzzle/rescue.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zoopuzzle.nyanko.world/">
+  <link rel="icon" href="./assets/zoopuzzle/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/zoopuzzle/icon-192.png">
+  <link rel="stylesheet" href="./story.css">
 </head>
-<body>
-<header class="mast"><a href="./" class="wordmark" aria-label="ZooPuzzle home"><img src="./assets/zoopuzzle/llama.png" alt="">ZooPuzzle</a><nav aria-label="Main navigation"><a href="#play">How to play</a><a href="/support/">Support</a></nav></header>
-<main>
-<section class="hero" aria-labelledby="title">
-<div class="intro"><p class="byline">ZooPuzzle &nbsp; / &nbsp; Help! Animal Rescue</p><h1 id="title">Three friends,<br>one rescue<span>.</span></h1>
-<p class="lead">Slide three matching animals into the same pen. The rescue truck will take them home through the paper forest.</p>
-<div class="hero-actions"><a href="#play">Meet the animals <span aria-hidden="true">↓</span></a><small>A puzzle game for iOS and Android</small></div></div>
-<figure class="album" aria-label="Scenes from the opening film"><div class="photo small"><img src="./assets/zoopuzzle/journey.webp" alt="Two cats waiting on a wooden bench"></div><div class="photo large"><img src="./assets/zoopuzzle/rescue.webp" alt="An elephant lifting a lion beside the red rescue truck in the paper forest"></div></figure>
-</section>
-<section id="play" class="play" aria-labelledby="play-title"><div class="play-copy"><h2 id="play-title">How to play</h2><p>In Adventure, use the empty spaces to bring matching animals together. In Battle, race your rival to fill the rescue truck first.</p></div>
-<ul class="residents" aria-label="Animals in the game"><li><img src="./assets/zoopuzzle/llama.png" alt="">Llama</li><li><img src="./assets/zoopuzzle/long-cat.png" alt="">Cat</li><li><img src="./assets/zoopuzzle/fox.png" alt="">Fox</li><li><img src="./assets/zoopuzzle/elephant.png" alt="">Elephant</li></ul></section>
-<section id="support" class="support" aria-labelledby="support-title"><h2 id="support-title">Player support</h2><p>Need help with a stage, a purchase, or a technical issue? Email <a href="mailto:info@nyanko.world?subject=ZooPuzzle%20Support">info@nyanko.world</a>. Visit <a href="/support/">Player support</a> for troubleshooting and purchase help.</p></section>
-</main>
-<footer><div><strong>ZooPuzzle</strong><small>© ANSHIN LABS</small></div><nav aria-label="Support and policies"><a href="/support/">Contact support</a><a href="./privacy.html">Privacy policy</a><a href="./delete-account.html">Account deletion</a><a href="./app-ads.txt">app-ads.txt</a></nav></footer>
-</body></html>
+<body class="theme-prologue">
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-nav">
+    <a class="nav-brand" href="#prologue" aria-label="ZooPuzzle home">
+      <img src="./assets/zoopuzzle/icon.webp" alt="ZooPuzzle icon" width="38" height="38">
+      <div>ZooPuzzle<small data-i18n="subtitle">Help! Animal Rescue</small></div>
+    </a>
+    <nav class="nav-links" aria-label="Story chapters">
+      <a href="#ch1" data-sec="ch1" data-i18n="nav1">Rescue Puzzle</a>
+      <a href="#ch2" data-sec="ch2" data-i18n="nav2">Gimmicks</a>
+      <a href="#ch3" data-sec="ch3" data-i18n="nav3">Village</a>
+      <a href="#ch4" data-sec="ch4" data-i18n="nav4">Rare Dex</a>
+      <a href="#ch5" data-sec="ch5" data-i18n="nav5">1v1 Battle</a>
+      <a href="/support/" data-i18n="navSupport">Support</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="ko">KO</button>
+        <button type="button" data-lang="ja">JA</button>
+      </div>
+      <a class="nav-cta" href="#epilogue" data-i18n="navCta">Free Download</a>
+    </div>
+  </header>
+
+  <!-- Floating Right Story Progress Rail -->
+  <aside class="chapter-rail" aria-label="Story chapter navigation">
+    <a class="chapter-dot active" href="#prologue" data-target="prologue"><span data-i18n="rail0">Prologue</span><i></i></a>
+    <a class="chapter-dot" href="#ch1" data-target="ch1"><span data-i18n="rail1">01 Rescue</span><i></i></a>
+    <a class="chapter-dot" href="#ch2" data-target="ch2"><span data-i18n="rail2">02 Gimmicks</span><i></i></a>
+    <a class="chapter-dot" href="#ch3" data-target="ch3"><span data-i18n="rail3">03 Village</span><i></i></a>
+    <a class="chapter-dot" href="#ch4" data-target="ch4"><span data-i18n="rail4">04 Dex</span><i></i></a>
+    <a class="chapter-dot" href="#ch5" data-target="ch5"><span data-i18n="rail5">05 Battle</span><i></i></a>
+    <a class="chapter-dot" href="#epilogue" data-target="epilogue"><span data-i18n="rail6">Download</span><i></i></a>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         PROLOGUE · SUNLIT PAPER FOREST HERO
+         ================================================================ -->
+    <section id="prologue" class="story-chapter prologue" data-theme="prologue">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="reveal in-view">
+            <span class="chapter-kicker" data-i18n="proKicker">📖 Scroll to unfold a 16-bit woodland rescue tale</span>
+            <h1 class="chapter-title" data-i18n="proTitle">Three long friends,<br><em>one cozy rescue!</em></h1>
+            <p class="chapter-lead" data-i18n="proLead">On a sunlit morning, adorable animals wandered off in the paper forest. Match 3 identical friends into one pen, send them home on the rescue truck, and watch your 80-stage village bloom.</p>
+            <div class="store-btns">
+              <a class="btn btn-dark" href="https://apps.apple.com/app/id6759999423" target="_blank" rel="noopener noreferrer">
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <span data-i18n="appStore">Download on App Store</span>
+              </a>
+              <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=com.toruyoshida.ZooPuzzle" target="_blank" rel="noopener noreferrer">
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.7v15.8c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zm-11.1 6.7l9.2-9.2 2.2 2.2-10.2 5.8c-.5.3-.9.3-1.2 1.2zM4.5 2.8l11.4 6.5-2.2 2.2-9.2-9.2c.3.1.6.2 1 .5z"/></svg>
+                <span data-i18n="googlePlay">Get it on Google Play</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stage reveal in-view delay-1">
+            <figure class="story-polaroid pol-left">
+              <img src="./assets/zoopuzzle/journey.webp" alt="Two long cats waiting on a log in the forest">
+              <span data-i18n="polLeft">Friends waiting in the woods</span>
+            </figure>
+            <div class="phone-mockup hero-phone">
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <img data-shot="puzzle" src="./assets/zoopuzzle/shot-en-puzzle.webp" alt="ZooPuzzle live match-3 board">
+            </div>
+            <figure class="story-polaroid pol-right">
+              <img src="./assets/zoopuzzle/rescue.webp" alt="Elephant lifting lion beside the red rescue truck">
+              <span data-i18n="polRight">Rescue truck to the rescue!</span>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Interactive Squishable Meadow Parade -->
+        <div class="meadow-parade reveal in-view delay-2">
+          <div class="meadow-label" data-i18n="meadowLabel">🐾 Tap or hover the animals — watch them squish!</div>
+          <div class="squish-row" aria-label="Interactive animal characters">
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt="Lion"><span>Lion</span></div>
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/llama.png" alt="Llama"><span>Llama</span></div>
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"><span>Croc</span></div>
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/long-cat.png" alt="Long Cat"><span>Long Cat</span></div>
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/fox.png" alt="Fox"><span>Fox</span></div>
+            <div class="squish-pet" tabindex="0"><img class="pixel" src="./assets/zoopuzzle/red-panda.png" alt="Red Panda"><span>Red Panda</span></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <a href="#ch1" class="scroll-cue" data-i18n="scrollCue">↓ Scroll down to begin the story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 01 · INTERACTIVE 3-MATCH RESCUE DEMO
+         ================================================================ -->
+    <section id="ch1" class="story-chapter" data-theme="ch1">
+      <div class="wrap">
+        <div class="split-grid">
+          <div class="reveal">
+            <span class="chapter-kicker" data-i18n="ch1Kicker">CHAPTER 01 · MATCH-3 SORT PUZZLE</span>
+            <h2 class="chapter-title" data-i18n="ch1Title">Slide into open pens,<br><em>rescue three at once!</em></h2>
+            <p class="chapter-lead" data-i18n="ch1Lead">Bring 3 matching long animals together and watch them squish with joy before hopping onto the rescue truck. Easy one-hand controls with endlessly satisfying puzzle flow.</p>
+
+            <!-- Playable Mini Papercraft Pen -->
+            <div class="rescue-demo-card">
+              <div class="demo-head">
+                <strong data-i18n="demoTitle">🎮 Try rescuing 3 Lions right here</strong>
+                <button type="button" class="demo-replay" id="demo-replay" data-i18n="demoReplay">Replay ↻</button>
+              </div>
+              <div class="papercraft-pen" aria-live="polite">
+                <div class="pen-slot"></div>
+                <div class="pen-slot"></div>
+                <div class="pen-slot"></div>
+                <div class="rescue-banner" id="rescue-banner">
+                  <span data-i18n="demoDone">🎉 Rescued! +1</span>
+                  <small data-i18n="demoDoneSub">The rescue truck is heading to your village!</small>
+                </div>
+              </div>
+              <div class="demo-tray">
+                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #1</button>
+                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #2</button>
+                <button type="button" class="tray-btn"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt=""><span data-i18n="trayBtn">Add Lion</span> #3</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-col reveal delay-1">
+            <div class="sticker-deco" style="left:12px;bottom:48px;transform:rotate(-8deg);"><img class="pixel" src="./assets/zoopuzzle/llama.png" alt="Llama"></div>
+            <div class="phone-mockup">
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <img data-shot="puzzle" src="./assets/zoopuzzle/shot-en-puzzle.webp" alt="Match-3 puzzle stage" loading="lazy">
+            </div>
+            <div class="sticker-deco" style="right:14px;top:44px;transform:rotate(8deg);"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 02 · 10+ SPECIAL GIMMICKS
+         ================================================================ -->
+    <section id="ch2" class="story-chapter" data-theme="ch2">
+      <div class="wrap">
+        <div class="split-grid reverse">
+          <div class="reveal">
+            <span class="chapter-kicker" data-i18n="ch2Kicker">CHAPTER 02 · 10+ SPECIAL GIMMICKS</span>
+            <h2 class="chapter-title" data-i18n="ch2Title">Deeper in the woods,<br><em>clever surprises await!</em></h2>
+            <p class="chapter-lead" data-i18n="ch2Lead">Every stage introduces fresh tactical twists — from cracking ice and mystery bushes to inseparable heart duos and timed locks, each taught with friendly bite-sized tutorials.</p>
+
+            <div class="gimmick-list">
+              <button type="button" class="gimmick-pill active">
+                <span class="g-ico">❄️</span>
+                <div><strong data-i18n="g1t">Frozen Ice</strong><p data-i18n="g1d">Rescue nearby animals to shatter thick frosty ice.</p></div>
+              </button>
+              <button type="button" class="gimmick-pill">
+                <span class="g-ico">🌿</span>
+                <div><strong data-i18n="g2t">Mystery Bushes</strong><p data-i18n="g2d">Peek inside leafy bushes to reveal hidden friends.</p></div>
+              </button>
+              <button type="button" class="gimmick-pill">
+                <span class="g-ico">💖</span>
+                <div><strong data-i18n="g3t">Heart Duos</strong><p data-i18n="g3d">Best buddies linked by a heart always move together.</p></div>
+              </button>
+              <button type="button" class="gimmick-pill">
+                <span class="g-ico">🔐</span>
+                <div><strong data-i18n="g4t">Timed &amp; Coin Locks</strong><p data-i18n="g4d">Beat the timer or unlock gates to open extra space.</p></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="visual-col reveal delay-1">
+            <div class="sticker-deco" style="left:16px;top:48px;transform:rotate(-7deg);"><img class="pixel" src="./assets/zoopuzzle/flamingo.png" alt="Flamingo"></div>
+            <div class="phone-mockup">
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <img data-shot="gimmicks" src="./assets/zoopuzzle/shot-en-gimmicks.webp" alt="10 varied puzzle gimmicks" loading="lazy">
+            </div>
+            <div class="sticker-deco" style="right:14px;bottom:48px;transform:rotate(7deg);"><img class="pixel" src="./assets/zoopuzzle/tiger.png" alt="Tiger"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 03 · 80-STAGE GROWING VILLAGE TIME-LAPSE
+         ================================================================ -->
+    <section id="ch3" class="story-chapter" data-theme="ch3">
+      <div class="wrap">
+        <div class="split-grid">
+          <div class="reveal">
+            <span class="chapter-kicker" data-i18n="ch3Kicker">CHAPTER 03 · 80-STAGE GROWING VILLAGE</span>
+            <h2 class="chapter-title" data-i18n="ch3Title">From a tiny sprout to<br><em>a living forest village!</em></h2>
+            <p class="chapter-lead" data-i18n="ch3Lead">Start with a single baby acorn sprout. As you clear stages, cozy homes organically grow, bridges open with dazzling fireworks at Lv.51 &amp; Lv.75, and your village comes alive.</p>
+
+            <div class="village-card">
+              <div class="stage-tabs" role="tablist" aria-label="Village growth stages">
+                <button type="button" class="stage-tab active"><strong>Lv. 1</strong><span>Baby Sprout</span></button>
+                <button type="button" class="stage-tab"><strong>Lv. 16</strong><span>Growing Homes</span></button>
+                <button type="button" class="stage-tab"><strong>Lv. 51</strong><span>Bridge &amp; Fireworks</span></button>
+                <button type="button" class="stage-tab"><strong>Lv. 80</strong><span>Full Village</span></button>
+              </div>
+              <div class="growth-bar-track"><div class="growth-bar-fill" id="growth-bar-fill"></div></div>
+              <p class="stage-caption" id="stage-caption">🌱 Your cozy journey begins with a single baby acorn sprout.</p>
+            </div>
+          </div>
+
+          <div class="visual-col reveal delay-1">
+            <div class="phone-mockup village-viewport">
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <span class="firework-badge" id="firework-badge" data-i18n="fwBadge">🎆 Bridge Unlocked!</span>
+              <div class="village-stack">
+                <img class="active" src="./assets/zoopuzzle/village-lv1.webp" alt="Lv.1 baby acorn sprout village" loading="lazy">
+                <img src="./assets/zoopuzzle/village-lv16.webp" alt="Lv.16 growing acorn houses" loading="lazy">
+                <img src="./assets/zoopuzzle/village-lv51.webp" alt="Lv.51 bridge opening with fireworks" loading="lazy">
+                <img src="./assets/zoopuzzle/village-lv80.webp" alt="Lv.80 complete woodland animal village" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 04 · UNFURLING PARCHMENT SCROLL RARE DEX
+         ================================================================ -->
+    <section id="ch4" class="story-chapter" data-theme="ch4">
+      <div class="wrap" style="width:100%;">
+        <div class="dex-center reveal">
+          <span class="chapter-kicker" data-i18n="ch4Kicker">CHAPTER 04 · PARCHMENT RARE ANIMAL DEX</span>
+          <h2 class="chapter-title" data-i18n="ch4Title">Unfurl your scroll,<br><em>collect 5 glowing tiers!</em></h2>
+          <p class="chapter-lead" data-i18n="ch4Lead">Unroll a pixel-art parchment scroll by hand to meet 39 quirky residents. Spot shimmering Rare, Unique, Epic, Mythic, and Legend variants during your adventures!</p>
+        </div>
+
+        <!-- Unfurling Interactive Parchment Scroll -->
+        <div class="scroll-stage reveal delay-1" id="scroll-stage">
+          <div class="scroll-roller" aria-hidden="true"></div>
+          <div class="scroll-paper">
+            <div class="scroll-inner">
+              <div class="scroll-portrait">
+                <img class="pixel" id="scroll-sprite" src="./assets/zoopuzzle/lion.png" alt="Featured rare animal">
+              </div>
+              <div class="scroll-bio">
+                <div class="scroll-meta">
+                  <span class="scroll-no" id="scroll-no">No.05</span>
+                  <span class="scroll-tier-badge" id="scroll-tier-badge" style="background:#e6a510;">Legend</span>
+                </div>
+                <h3 id="scroll-name">Legend Leon</h3>
+                <p id="scroll-bio-text">Crowned with a golden sunlit mane. Discovering this ultra-rare Legend variant lights up your parchment scroll in pure gold.</p>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-roller" aria-hidden="true"></div>
+        </div>
+
+        <!-- 5 Interactive Glowing Collector Cards -->
+        <div class="rare-deck reveal delay-2">
+          <button type="button" class="rare-card" style="--rc:#2fa866;--rg:rgba(47,168,102,0.28);">
+            <img class="pixel" src="./assets/zoopuzzle/long-cat.png" alt="Rare Long Cat">
+            <span class="rare-pill">Rare</span><strong>Logan</strong>
+          </button>
+          <button type="button" class="rare-card" style="--rc:#3494f5;--rg:rgba(52,148,245,0.28);">
+            <img class="pixel" src="./assets/zoopuzzle/elephant.png" alt="Unique Elephant">
+            <span class="rare-pill">Unique</span><strong>Dumbo</strong>
+          </button>
+          <button type="button" class="rare-card" style="--rc:#964ceb;--rg:rgba(150,76,235,0.28);">
+            <img class="pixel" src="./assets/zoopuzzle/fox.png" alt="Epic Fox">
+            <span class="rare-pill">Epic</span><strong>Stella</strong>
+          </button>
+          <button type="button" class="rare-card" style="--rc:#eb4656;--rg:rgba(235,70,86,0.32);">
+            <img class="pixel" src="./assets/zoopuzzle/red-panda.png" alt="Mythic Red Panda">
+            <span class="rare-pill">Mythic</span><strong>Mochi</strong>
+          </button>
+          <button type="button" class="rare-card active" style="--rc:#e6a510;--rg:rgba(242,184,36,0.42);">
+            <img class="pixel" src="./assets/zoopuzzle/lion.png" alt="Legend Lion">
+            <span class="rare-pill">Legend</span><strong>Leon</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 05 · LIVE 1V1 SPEED BATTLE
+         ================================================================ -->
+    <section id="ch5" class="story-chapter" data-theme="ch5">
+      <div class="wrap">
+        <div class="split-grid reverse">
+          <div class="reveal">
+            <span class="chapter-kicker" data-i18n="ch5Kicker">CHAPTER 05 · LIVE 1V1 SPEED BATTLE</span>
+            <h2 class="chapter-title" data-i18n="ch5Title">Same puzzle board,<br><em>thrilling real-time duel!</em></h2>
+            <p class="chapter-lead" data-i18n="ch5Lead">Pure skill, zero luck gap. Face a live rival on the exact same board layout and race to see who rescues every animal first!</p>
+
+            <div class="race-widget" id="race-widget">
+              <div class="race-row">
+                <div class="race-label"><span data-i18n="raceYou">You · ForestCrew</span><span style="color:#1f8a52;">17 / 18</span></div>
+                <div class="race-track"><div class="race-fill you"></div></div>
+              </div>
+              <div class="race-row">
+                <div class="race-label"><span data-i18n="raceRival">Rival · PaperBoat</span><span style="color:#d63e28;">14 / 18</span></div>
+                <div class="race-track"><div class="race-fill rival"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-col reveal delay-1">
+            <div class="sticker-deco" style="left:16px;top:46px;transform:rotate(-9deg);"><img class="pixel" src="./assets/zoopuzzle/lion.png" alt="Lion"></div>
+            <div class="phone-mockup">
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <img data-shot="battle" src="./assets/zoopuzzle/shot-en-battle.webp" alt="Real-time 1v1 puzzle battle" loading="lazy">
+              <span class="vs-chip" aria-hidden="true">VS</span>
+            </div>
+            <div class="sticker-deco" style="right:14px;top:46px;transform:rotate(9deg);"><img class="pixel" src="./assets/zoopuzzle/crocodile.png" alt="Crocodile"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EPILOGUE · STARLIGHT CAMPFIRE FINALE & FOOTER
+         ================================================================ -->
+    <section id="epilogue" class="story-chapter epilogue" data-theme="epilogue">
+      <div class="wrap" style="width:100%;">
+        <div class="finale-card reveal">
+          <div>
+            <span class="chapter-kicker" data-i18n="epiKicker">✨ EPILOGUE · YOUR FOREST FRIENDS ARE WAITING</span>
+            <h2 class="chapter-title" data-i18n="epiTitle">Ready to start your<br><em>animal rescue journey?</em></h2>
+            <p class="chapter-lead" data-i18n="epiLead">Download free on iOS &amp; Android today and grow your own woodland village and glowing rare dex.</p>
+            <div class="store-btns">
+              <a class="btn btn-gold" href="https://apps.apple.com/app/id6759999423" target="_blank" rel="noopener noreferrer">
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <span data-i18n="appStore">Download on App Store</span>
+              </a>
+              <a class="btn btn-glass" href="https://play.google.com/store/apps/details?id=com.toruyoshida.ZooPuzzle" target="_blank" rel="noopener noreferrer">
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.7v15.8c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zm-11.1 6.7l9.2-9.2 2.2 2.2-10.2 5.8c-.5.3-.9.3-1.2 1.2zM4.5 2.8l11.4 6.5-2.2 2.2-9.2-9.2c.3.1.6.2 1 .5z"/></svg>
+                <span data-i18n="googlePlay">Get it on Google Play</span>
+              </a>
+              <a class="btn btn-glass" href="https://www.youtube.com/watch?v=itqfzraBHlI" target="_blank" rel="noopener noreferrer">
+                ▶ <span data-i18n="trailer">Watch Trailer</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <img class="qr-img" src="./app/download-qr.png" alt="QR code to download ZooPuzzle" loading="lazy">
+            <strong data-i18n="qrTitle">Scan QR to Download</strong>
+            <p data-i18n="qrDesc">Automatically routes to the App Store or Google Play on your phone.</p>
+            <div class="finale-pets" aria-hidden="true">
+              <img class="pixel" src="./assets/zoopuzzle/penguin.png" alt="">
+              <img class="pixel" src="./assets/zoopuzzle/rabbit.png" alt="">
+              <img class="pixel" src="./assets/zoopuzzle/lion.png" alt="">
+              <img class="pixel" src="./assets/zoopuzzle/llama.png" alt="">
+            </div>
+          </div>
+        </div>
+
+        <footer class="support-footer">
+          <div>
+            <strong>ZooPuzzle · Help! Animal Rescue</strong><br>
+            <span>© 2026 ANSHIN LABS · <a href="mailto:info@nyanko.world?subject=ZooPuzzle%20Support" style="text-decoration:underline;">info@nyanko.world</a></span>
+          </div>
+          <nav class="footer-links" aria-label="Support and policies">
+            <a href="/support/" data-i18n="footSupport">Player support</a>
+            <a href="./privacy.html" data-i18n="footPrivacy">Privacy policy</a>
+            <a href="./delete-account.html" data-i18n="footDelete">Account deletion</a>
+            <a href="./app-ads.txt">app-ads.txt</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="./story.js"></script>
+</body>
+</html>
